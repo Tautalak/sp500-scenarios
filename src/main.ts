@@ -30,7 +30,7 @@ function render(): void {
   const plan = { initial: readAmount(inputs.initial), monthly: readAmount(inputs.monthly) };
   const years = Number(inputs.years.value);
   $('years-label').textContent = yearsText(years);
-  $('scenarios-title').textContent = `Cuánto tendrías después de ${yearsText(years)}`;
+  $('scenarios-title').textContent = `Cuánto tendrías en total después de ${yearsText(years)}`;
 
   const byYear = Array.from({ length: years + 1 }, (_, year) => {
     const sorted = outcomes(simulation, plan, year);
