@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Cinco escenarios y la probabilidad de perder dinero invirtiendo en VOO, el ETF más grande del mundo." />
+    <title>El riesgo del S&amp;P 500, según el tiempo que esperes</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 26 12 17l6 4L28 6' fill='none' stroke='%23257de0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1 id="headline"></h1>
+        <p class="lead">
+          Simulación con VOO, el ETF más grande del mundo. Compra de golpe las 500 grandes empresas
+          de EE. UU. que forman el índice S&amp;P 500.
+        </p>
+      </header>
+
+      <form id="controls" aria-label="Tu inversión">
+        <label>Inviertes hoy <span class="field"><input id="initial" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="10000" /> $</span></label>
+        <label>Añades cada mes <span class="field"><input id="monthly" type="number" inputmode="numeric" min="0" max="100000" step="50" value="0" /> $</span></label>
+        <label class="years">Esperas <output id="years-label" for="years"></output>
+          <input id="years" type="range" min="1" max="30" value="15" />
+        </label>
+      </form>
+
+      <section aria-labelledby="scenarios-title">
+        <h2 id="scenarios-title"></h2>
+        <div class="scenarios">
+          <div id="scenario-chart" class="chart"></div>
+          <div>
+            <div id="scenario-list" class="scenario-list" role="group" aria-label="Escenarios"></div>
+            <p id="scenario-detail" class="detail" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="note">
+          Las líneas son suaves porque resumen miles de simulaciones. Una inversión real sube y baja
+          mucho por el camino, como verás en el caso real.
+        </p>
+        <details>
+          <summary>Ver los datos en una tabla</summary>
+          <div id="scenario-table" class="table-wrap"></div>
+        </details>
+      </section>
+
+      <section aria-labelledby="loss-title">
+        <h2 id="loss-title">Probabilidad de perder dinero</h2>
+        <p id="loss-summary"></p>
+        <div id="loss-chart" class="chart"></div>
+        <p class="note">Perder es acabar con menos dinero del que pusiste.</p>
+      </section>
+
+      <section aria-labelledby="real-title">
+        <h2 id="real-title">Un caso real con muy mala suerte</h2>
+        <p>Alguien invirtió 10.000 $ en agosto de 2000, justo antes de dos grandes caídas.</p>
+        <button id="real-toggle" type="button" aria-expanded="false" aria-controls="real-case">Ver qué le pasó</button>
+        <div id="real-case" hidden>
+          <p id="real-summary"></p>
+          <div id="real-chart" class="chart"></div>
+        </div>
+      </section>
+
+      <section class="fine-print" aria-labelledby="notes-title">
+        <h2 id="notes-title">Qué hay detrás de estas cifras</h2>
+        <ul>
+          <li id="method"></li>
+          <li>Incluye los dividendos reinvertidos y la comisión de VOO (0,03 % al año). No incluye impuestos ni comisiones del bróker.</li>
+          <li>A 20 o 30 años las cifras son orientativas: en este historial solo caben dos periodos completos de 30 años que no se solapen.</li>
+          <li>EE. UU. ha sido uno de los mercados que mejor ha ido. El pasado no garantiza el futuro, y siempre puede ocurrir algo peor que el peor escenario.</li>
+          <li>Todo está en dólares. Si ahorras en euros, el cambio de divisa añade riesgo.</li>
+          <li>Desde la UE normalmente no se puede comprar VOO, pero hay ETF europeos (UCITS) que siguen el mismo índice.</li>
+          <li>Es una herramienta educativa, no una recomendación de inversión.</li>
+        </ul>
+        <p>Datos: <a href="https://github.com/datasets/s-and-p-500">serie mensual de Robert Shiller</a>.</p>
+      </section>
+    </main>
+  </body>
+</html>
