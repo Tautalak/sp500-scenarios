@@ -6,11 +6,11 @@ import { compactMoney, exactMoney, money, monthText, probability, yearsText } fr
 import { contributed, lossProbability, monthlyReturns, outcomes, percentile, realCase, simulate, type MonthRow } from './model';
 
 const SCENARIOS = [
-  { name: 'Muy favorable', tag: 'top 5 %', q: 0.95, className: 's-best', detail: 'Solo 5 de cada 100 simulaciones acabaron mejor que esto.' },
-  { name: 'Favorable', tag: 'top 30 %', q: 0.7, className: 's-good', detail: '30 de cada 100 simulaciones acabaron mejor que esto.' },
-  { name: 'Normal', tag: '50 %', q: 0.5, className: 's-normal', detail: 'La mitad de las simulaciones acabó mejor y la otra mitad, peor.' },
-  { name: 'Poco favorable', tag: 'bottom 30 %', q: 0.3, className: 's-poor', detail: '30 de cada 100 simulaciones acabaron peor que esto.' },
-  { name: 'Muy poco favorable', tag: 'bottom 5 %', q: 0.05, className: 's-worst', detail: 'No es el peor caso posible: 5 de cada 100 simulaciones acabaron peor que esto.' },
+  { name: 'Muy favorable', tag: 'top 5 % de suerte', q: 0.95, className: 's-best', detail: 'Solo 5 de cada 100 simulaciones acabaron mejor que esto.' },
+  { name: 'Favorable', tag: 'top 30 % de suerte', q: 0.7, className: 's-good', detail: '30 de cada 100 simulaciones acabaron mejor que esto.' },
+  { name: 'Normal', tag: '50 % de suerte', q: 0.5, className: 's-normal', detail: 'La mitad de las simulaciones acabó mejor y la otra mitad, peor.' },
+  { name: 'Poco favorable', tag: 'bottom 30 % de suerte', q: 0.3, className: 's-poor', detail: '30 de cada 100 simulaciones acabaron peor que esto.' },
+  { name: 'Muy poco favorable', tag: 'bottom 5 % de suerte', q: 0.05, className: 's-worst', detail: 'No es el peor caso posible: 5 de cada 100 simulaciones acabaron peor que esto.' },
 ];
 const LOSS_YEARS = [1, 3, 5, 10, 15, 20, 30];
 const REAL_CASE = { amount: 10_000, start: '2000-08', end: '2015-08' };
