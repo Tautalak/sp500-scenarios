@@ -2,8 +2,8 @@ import '@fontsource-variable/instrument-sans';
 import './style.css';
 import rows from './data/sp500.json';
 import { drawLineChart, drawLossBars } from './charts';
-import { compactMoney, exactMoney, money, monthText, probability, yearsText } from './format';
-import { contributed, lossProbability, monthlyReturns, outcomes, percentile, realCase, simulate, type MonthRow } from './model';
+import { compactMoney, exactMoney, money, monthText, percent, probability, yearsText } from './format';
+import { annualReturn, contributed, lossProbability, monthlyReturns, outcomes, percentile, realCase, simulate, yearlyPeriods, type MonthRow } from './model';
 
 const SCENARIOS = [
   { name: 'Muy favorable', tag: 'top 5 % de suerte', q: 0.95, className: 's-best', detail: 'Solo 5 de cada 100 simulaciones acabaron mejor que esto.' },
@@ -19,7 +19,8 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const inputs = { initial: $<HTMLInputElement>('initial'), monthly: $<HTMLInputElement>('monthly'), years: $<HTMLInputElement>('years') };
 
 const history = rows as MonthRow[];
-const simulation = simulate(monthlyReturns(history));
+const returns = monthlyReturns(history);
+const simulation = simulate(returns);
 let selected = 2;
 
 function readAmount(input: HTMLInputElement): number {
@@ -106,6 +107,13 @@ function renderRealCase(): void {
 
 const inHundred = (years: number) => Math.round(lossProbability(simulation, { initial: 1, monthly: 0 }, years) * 100);
 $('headline').textContent = `A 1 año, el S&P 500 pierde ${inHundred(1)} de cada 100 veces. A\u00a015\u00a0años, alrededor de\u00a0${inHundred(15)}.`;
+$('average-return').textContent = `${percent(annualReturn(returns), 1)} al año`;
+const periods = yearlyPeriods(history);
+const worst = periods[0];
+const best = periods[periods.length - 1];
+$('average-warning').textContent =
+  `Es una media, no lo que ganas cada año. En sus peores 12 meses (de ${monthText(worst.start)} a ${monthText(worst.end)}) ` +
+  `perdió un ${percent(-worst.change)}, y en los mejores (de ${monthText(best.start)} a ${monthText(best.end)}) ganó un ${percent(best.change)}.`;
 $('method').textContent =
   `Son 10.000 simulaciones que mezclan bloques de 24 meses reales, de ${monthText(history[0][0])} a ${monthText(history[history.length - 1][0])}. ` +
   'El índice tiene 500 empresas desde 1957, así que la crisis de 1929 queda fuera.';

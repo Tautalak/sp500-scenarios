@@ -13,11 +13,28 @@
     <main>
       <header>
         <h1 id="headline"></h1>
-        <p class="lead">
-          Simulación con VOO, el ETF más grande del mundo. Compra de golpe las 500 grandes empresas
-          de EE. UU. que forman el índice S&amp;P 500.
-        </p>
+        <p class="lead">Simulación con VOO, el ETF más grande del mundo.</p>
       </header>
+
+      <section aria-labelledby="intro-title">
+        <h2 id="intro-title">Primero, qué son el S&amp;P 500 y VOO</h2>
+        <p>
+          El <strong>S&amp;P 500</strong> es una lista de unas 500 grandes empresas de EE. UU., como
+          Apple, Microsoft o Amazon. Cuanto más vale una empresa, más pesa en la lista.
+        </p>
+        <p>
+          <strong>VOO</strong> es un fondo de la gestora Vanguard que compra todas esas empresas por
+          ti. Se compra y se vende como una acción: con una sola compra tienes un trocito de cada una.
+          Ganas si suben de precio y con los dividendos que reparten.
+        </p>
+        <dl class="facts">
+          <div><dt>El S&amp;P 500 existe desde</dt><dd>1957</dd></div>
+          <div><dt>VOO existe desde</dt><dd>2010</dd></div>
+          <div><dt>Comisión de VOO</dt><dd>0,03 % al año</dd><dd class="aside">3 $ por cada 10.000 $</dd></div>
+          <div><dt>Rentabilidad media desde 1957</dt><dd id="average-return"></dd><dd class="aside">con dividendos</dd></div>
+        </dl>
+        <p id="average-warning"></p>
+      </section>
 
       <form id="controls" aria-label="Tu inversión">
         <label>Inviertes hoy <span class="field"><input id="initial" type="number" inputmode="numeric" min="0" max="10000000" step="1000" value="100000" /> $</span></label>

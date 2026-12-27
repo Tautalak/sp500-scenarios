@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import rows from './data/sp500.json';
 import { spreadLabels } from './charts';
 import { probability } from './format';
-import { contributed, lossProbability, monthlyReturns, outcomes, percentile, realCase, simulate, type MonthRow } from './model';
+import { annualReturn, contributed, lossProbability, monthlyReturns, outcomes, percentile, realCase, simulate, yearlyPeriods, type MonthRow } from './model';
 
 const history = rows as MonthRow[];
 const returns = monthlyReturns(history);
@@ -15,7 +15,7 @@ describe('monthlyReturns', () => {
   });
 
   it('gives a plausible long-term return', () => {
-    const annual = returns.reduce((total, r) => total * (1 + r), 1) ** (12 / returns.length) - 1;
+    const annual = annualReturn(returns);
     expect(annual).toBeGreaterThan(0.095);
     expect(annual).toBeLessThan(0.115);
   });
@@ -51,6 +51,13 @@ describe('simulate', () => {
     }
     expect(Math.abs(lossProbability(simulate(returns), lumpSum, years) - losses / periods)).toBeLessThan(0.02);
   });
+});
+
+it('sorts every 12-month period from worst to best', () => {
+  const periods = yearlyPeriods(history);
+  expect(periods).toHaveLength(returns.length - 11);
+  expect(periods[0]).toMatchObject({ start: '2008-03', end: '2009-03' });
+  expect(periods[0].change).toBeLessThan(periods[periods.length - 1].change);
 });
 
 it('interpolates percentiles', () => {

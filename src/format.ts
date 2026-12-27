@@ -15,6 +15,8 @@ export function compactMoney(value: number): string {
   return exactMoney(value);
 }
 
+export const percent = (share: number, digits = 0) => `${number({ maximumFractionDigits: digits }).format(share * 100)} %`;
+
 /** Never shows a flat 0 %: no simulated loss does not mean no risk. */
 export function probability(share: number): string {
   if (share < 0.001) return '<0,1 %';

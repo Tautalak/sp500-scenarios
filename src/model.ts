@@ -14,6 +14,27 @@ export function monthlyReturns(rows: MonthRow[]): number[] {
   });
 }
 
+/** Average yearly return, compounded. */
+export function annualReturn(returns: number[]): number {
+  return returns.reduce((total, r) => total * (1 + r), 1) ** (12 / returns.length) - 1;
+}
+
+export interface Period {
+  start: string;
+  end: string;
+  change: number;
+}
+
+/** Every period of 12 consecutive months, sorted from worst to best. */
+export function yearlyPeriods(rows: MonthRow[]): Period[] {
+  const returns = monthlyReturns(rows);
+  return Array.from({ length: returns.length - 11 }, (_, i) => ({
+    start: rows[i][0],
+    end: rows[i + 12][0],
+    change: returns.slice(i, i + 12).reduce((total, r) => total * (1 + r), 1) - 1,
+  })).sort((a, b) => a.change - b.change);
+}
+
 /** Small seeded generator (mulberry32), so every visitor sees the same figures. */
 export function createRandom(seed: number): () => number {
   let state = seed;
